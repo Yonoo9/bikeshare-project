@@ -5,6 +5,7 @@ from pathlib import Path
 from statistics import mean
 
 from load_data import load_data
+from numpy_stats import numpy_summary
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
 SEASONS = {1: "Зима", 2: "Весна", 3: "Лето", 4: "Осень"}
@@ -76,6 +77,7 @@ def main():
             f"Средняя дневная доля аренд без регистрации: {format_number(100 * share_daily, 2)}%",
         ]
     )
+    lines.extend(["", *numpy_summary(rows)])
     print("\n".join(lines))
 
 
