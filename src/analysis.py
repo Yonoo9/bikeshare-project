@@ -78,7 +78,11 @@ def main():
         ]
     )
     lines.extend(["", *numpy_summary(rows)])
-    print("\n".join(lines))
+    output = "\n".join(lines) + "\n"
+    results = PROJECT_DIR / "results"
+    results.mkdir(exist_ok=True)
+    (results / "answers.txt").write_text(output, encoding="utf-8")
+    print(output, end="")
 
 
 if __name__ == "__main__":
