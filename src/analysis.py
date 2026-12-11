@@ -6,6 +6,7 @@ from statistics import mean
 
 from load_data import load_data
 from numpy_stats import numpy_summary
+from plots import plot_distribution, plot_months, plot_seasons, plot_temperature
 
 PROJECT_DIR = Path(__file__).resolve().parents[1]
 SEASONS = {1: "Зима", 2: "Весна", 3: "Лето", 4: "Осень"}
@@ -83,6 +84,13 @@ def main():
     results.mkdir(exist_ok=True)
     (results / "answers.txt").write_text(output, encoding="utf-8")
     print(output, end="")
+
+    charts = PROJECT_DIR / "charts"
+    charts.mkdir(exist_ok=True)
+    plot_months(by_month, charts / "by_month.png")
+    plot_seasons(by_season, SEASONS, charts / "by_season.png")
+    plot_distribution(rows, charts / "daily_histogram.png")
+    plot_temperature(rows, charts / "temperature_scatter.png")
 
 
 if __name__ == "__main__":
